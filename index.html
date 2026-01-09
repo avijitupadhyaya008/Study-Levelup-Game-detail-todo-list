@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study RPG Manual</title>
+    <link rel="stylesheet" href="study_rpg_styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="container">
+        <header class="main-header">
+            <h1 class="glitch" data-text="STUDY RPG">STUDY RPG</h1>
+            <p class="subtitle">Level Up Your Knowledge</p>
+        </header>
+
+        <main class="manual-content">
+            <!-- Section 1: The Point System -->
+            <section class="card glass-panel" id="point-system">
+                <div class="card-header">
+                    <h2>01. The Point System</h2>
+                    <span class="badge">XP FARMING</span>
+                </div>
+                <div class="card-body">
+                    <p>Assign points to every action. The smaller the task, the easier it is to "farm" points.</p>
+                    <ul class="xp-list">
+                        <li>
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="10">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-0">0</span>
+                                <span class="action">Reading 1 Page</span>
+                                <button class="task-minus-btn" data-index="0" title="Decrease Count">−</button>
+                            </label>
+                            <span class="xp">+10 XP</span>
+                        </li>
+                        <li>
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="20">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-1">0</span>
+                                <span class="action">Solving 1 Math Problem</span>
+                                <button class="task-minus-btn" data-index="1" title="Decrease Count">−</button>
+                            </label>
+                            <span class="xp">+20 XP</span>
+                        </li>
+                        <li>
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="50">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-2">0</span>
+                                <span class="action">Explaining a concept</span>
+                                <button class="task-minus-btn" data-index="2" title="Decrease Count">−</button>
+                            </label>
+                            <span class="xp">+50 XP</span>
+                        </li>
+                        <li>
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="100">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-3">0</span>
+                                <span class="action">25-min Study Session</span>
+                                <button class="task-minus-btn" data-index="3" title="Decrease Count">−</button>
+                            </label>
+                            <span class="xp">+100 XP</span>
+                        </li>
+                        <li class="boss-reward">
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="500">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-4">0</span>
+                                <span class="action">Completing a Chapter</span>
+                                <button class="task-minus-btn" data-index="4" title="Decrease Count">−</button>
+                            </label>
+                            <span class="xp">+500 XP <span class="sub-text">(BOSS BATTLE)</span></span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 2: Leveling System -->
+            <section class="card glass-panel" id="leveling-system">
+                <div class="card-header">
+                    <h2>02. Leveling System</h2>
+                    <span class="badge">MILESTONES</span>
+                </div>
+                <div class="card-body">
+                    <p>Set "milestones" for your total XP. Level up to unlock perks.</p>
+
+                    <div class="overall-progress-container">
+                        <div class="progress-info">
+                            <span>TOTAL PROGRESS</span>
+                            <span id="progress-percent">0%</span>
+                        </div>
+                        <div class="progress-bar-bg">
+                            <div id="overall-progress-fill" class="progress-bar-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="level-tiers">
+                        <div class="tier locked common" data-threshold="500">
+                            <div class="tier-icon">lvl 2</div>
+                            <div class="tier-info">
+                                <div class="tier-header">
+                                    <h3>500 XP</h3>
+                                    <span class="rarity">COMMON</span>
+                                </div>
+                                <p>Unlock "Tea/Coffee Break"</p>
+                            </div>
+                        </div>
+                        <div class="tier locked rare" data-threshold="2500">
+                            <div class="tier-icon">lvl 5</div>
+                            <div class="tier-info">
+                                <div class="tier-header">
+                                    <h3>2,500 XP</h3>
+                                    <span class="rarity">RARE</span>
+                                </div>
+                                <p>Unlock "30 Mins Gaming/Break"</p>
+                            </div>
+                        </div>
+                        <div class="tier locked epic" data-threshold="10000">
+                            <div class="tier-icon">lvl 10</div>
+                            <div class="tier-info">
+                                <div class="tier-header">
+                                    <h3>10,000 XP</h3>
+                                    <span class="rarity">EPIC</span>
+                                </div>
+                                <p>Unlock "Movie Night / Fav Meal"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Boss Battles -->
+            <section class="card glass-panel" id="boss-battles">
+                <div class="card-header">
+                    <h2>03. Boss Battles</h2>
+                    <span class="badge danger">THE SCARY STUFF</span>
+                </div>
+                <div class="card-body">
+                    <p>Don't call them "exams." Call them <strong>Boss Battles</strong>.</p>
+                    <div class="mechanics">
+                        <div class="mechanic">
+                            <h3><span class="icon">⚔️</span> Prep Phase</h3>
+                            <p>Complete "Side Quests" (revising formulas, notes) to boost Defense & Attack stats.</p>
+                        </div>
+                        <div class="mechanic">
+                            <h3><span class="icon">❤️</span> Respawn</h3>
+                            <p>Failed a mock test? You didn't fail. You just need to re-spawn and try a new strategy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Cheat Codes -->
+            <section class="card glass-panel" id="cheat-codes">
+                <div class="card-header">
+                    <h2>04. Cheat Codes</h2>
+                    <span class="badge success">MOTIVATION</span>
+                </div>
+                <div class="card-body">
+                    <div class="cheats-grid">
+                        <div class="cheat-item">
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="50">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-5">0</span>
+                                <div>
+                                    <h4>Power-Up</h4>
+                                    <p>Drink water/eat fruit to refill "Mana".</p>
+                                </div>
+                                <button class="task-minus-btn" data-index="5" title="Decrease Count">−</button>
+                            </label>
+                        </div>
+                        <div class="cheat-item">
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="100">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-6">0</span>
+                                <div>
+                                    <h4>Combo Streak</h4>
+                                    <p>3 days study = 2x XP Multiplier on 4th day.</p>
+                                </div>
+                                <button class="task-minus-btn" data-index="6" title="Decrease Count">−</button>
+                            </label>
+                        </div>
+                        <div class="cheat-item">
+                            <label class="task-label">
+                                <input type="checkbox" class="task-checkbox" data-xp="150">
+                                <span class="checkmark"></span>
+                                <span class="task-count" id="count-7">0</span>
+                                <div>
+                                    <h4>Stealth Mode</h4>
+                                    <p>Phone in another room = Invisibility Potion.</p>
+                                </div>
+                                <button class="task-minus-btn" data-index="7" title="Decrease Count">−</button>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Apps -->
+            <section class="card glass-panel" id="apps">
+                <div class="card-header">
+                    <h2>05. Tools & Quests</h2>
+                    <span class="badge info">RESOURCES</span>
+                </div>
+                <div class="card-body">
+                    <ul class="app-list">
+                        <li><strong>Habitica:</strong> RPG character for your to-do list.</li>
+                        <li><strong>Focumon:</strong> Collect monsters by focusing.</li>
+                        <li><strong>Forest:</strong> Grow digital trees while studying.</li>
+                    </ul>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 20px 0;">
+                    <h3>Quest Board</h3>
+                    <p>Create your own custom quests to target specific study goals.</p>
+                    <div class="quest-creator">
+                        <input type="text" id="new-quest-name" placeholder="Quest Name (e.g., Read 5 Pages)...">
+                        <input type="number" id="new-quest-xp" placeholder="XP" min="10" step="10">
+                        <button id="add-quest-btn" class="hud-btn primary">CREATE QUEST</button>
+                    </div>
+                    <ul id="custom-quests-list" class="xp-list">
+                        <!-- Custom quests will appear here -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Section 6: Daily Focus Log -->
+            <section class="card glass-panel" id="focus-log">
+                <div class="card-header">
+                    <h2>06. Daily Focus Log</h2>
+                    <span class="badge info">HISTORY</span>
+                </div>
+                <div class="card-body">
+                    <p>Your daily study duration history. Data refreshes every day at midnight.</p>
+                    <div class="log-container">
+                        <ul id="daily-log-list" class="xp-list history-list">
+                            <!-- Daily logs will appear here -->
+                            <li class="empty-log">No history recorded yet.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Quest -->
+            <section class="quest-banner glass-panel" id="active-quest">
+                <div class="quest-content">
+                    <div class="quest-header">
+                        <span class="quest-badge">ACTIVE QUEST</span>
+                        <h3>"The Silent Scholar"</h3>
+                    </div>
+                    <div class="quest-details">
+                        <label class="task-label">
+                            <input type="checkbox" class="task-checkbox" data-xp="150">
+                            <span class="checkmark"></span>
+                            <span class="task-count" id="count-8">0</span>
+                            <span class="action"><strong>GOAL:</strong> Study 15 mins without touching phone.</span>
+                            <button class="task-minus-btn" data-index="8" title="Decrease Count">−</button>
+                        </label>
+                        <p style="margin-left: 35px; margin-top: 10px;"><strong>REWARD:</strong> +150 XP & 5 mins of
+                            free time.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="main-footer">
+            <p>System Activated • Good Luck Player 1</p>
+        </footer>
+    </div>
+
+    <!-- Warning Notification -->
+    <div id="time-warning" class="time-warning">30 SECONDS REMAINING!</div>
+
+    <!-- Quest Complete Modal -->
+    <div id="quest-modal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <span class="modal-title">QUEST COMPLETE</span>
+            </div>
+            <div class="modal-body">
+                <div class="reward-icon">🏆</div>
+                <h2>Legendary Focus!</h2>
+                <p>You have successfully completed your focus session. Your discipline is growing.</p>
+                <div class="modal-reward">+50 Focus XP</div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-close-btn" class="quest-btn">CONTINUE JOURNEY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+        <div class="hud-item title-hidden-mobile">
+            <span class="hud-label">TIMER</span>
+            <span class="hud-value" id="stopwatch">00:00:00</span>
+            <div class="hud-controls">
+                <button id="sub-min-btn" class="hud-btn">-1m</button>
+                <button id="add-min-btn" class="hud-btn">+1m</button>
+                <button id="start-btn" class="hud-btn">▶</button>
+                <button id="reset-btn" class="hud-btn">↺</button>
+            </div>
+        </div>
+        <div class="hud-item title-hidden-mobile">
+            <span class="hud-label">LEVEL</span>
+            <span class="hud-value" id="hud-level">1</span>
+        </div>
+        <div class="hud-item title-hidden-mobile">
+            <span class="hud-label">TOTAL TIME</span>
+            <span class="hud-value" id="hud-total-time">00:00:00</span>
+        </div>
+        <div class="hud-item">
+            <span class="hud-label">TOTAL XP</span>
+            <span class="hud-value" id="hud-xp">0</span>
+        </div>
+    </div>
+
+    <script src="rpg_logic.js"></script>
+</body>
+
+</html>
+
+<style>
+    :root {
+    --bg-color: #0a0b10;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --primary-color: #7b2cbf;
+    --secondary-color: #3a86ff;
+    --accent-gold: #ffc300;
+    --accent-danger: #ff0054;
+    --accent-success: #06d6a0;
+    --text-main: #e0e1dd;
+    --text-muted: #9d9d9d;
+    --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+    --blur: blur(12px);
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Effects */
+.background-effects {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary-color);
+    top: -100px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--secondary-color);
+    bottom: -50px;
+    right: -50px;
+    animation-delay: -5s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, 50px);
+    }
+}
+
+/* Layout */
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header */
+.main-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+}
+
+h1 {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(123, 44, 191, 0.6);
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+}
+
+/* Cards & Glassmorphism */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: var(--blur);
+    -webkit-backdrop-filter: var(--blur);
+    border: var(--glass-border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1rem;
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: white;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+}
+
+.badge.danger {
+    color: var(--accent-danger);
+    border-color: var(--accent-danger);
+}
+
+.badge.success {
+    color: var(--accent-success);
+    border-color: var(--accent-success);
+}
+
+.badge.info {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+}
+
+/* List Styles */
+ul {
+    list-style: none;
+}
+
+.xp-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Center items properly */
+    padding: 0.75rem 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.xp-list li:last-child {
+    border-bottom: none;
+}
+
+.xp {
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-weight: bold;
+}
+
+.boss-reward .action {
+    color: var(--accent-danger);
+    font-weight: bold;
+    /* Keep boss action bold */
+}
+
+.sub-text {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-left: 5px;
+}
+
+/* Checkbox Styles */
+.task-label {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 35px;
+    cursor: pointer;
+    font-size: 1rem;
+    user-select: none;
+    width: 100%;
+    gap: 12px;
+}
+
+.task-label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    height: 20px;
+    width: 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--secondary-color);
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.task-label:hover input~.checkmark {
+    background-color: rgba(58, 134, 255, 0.2);
+    box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.task-label input:checked~.checkmark {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 15px var(--secondary-color);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.task-label input:checked~.checkmark:after {
+    display: block;
+}
+
+.task-label .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* Strike-through effect for completed tasks */
+.task-label input:checked~.action {
+    text-decoration: line-through;
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.task-count {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    font-size: 0.7rem;
+    font-weight: 900;
+    margin-right: 10px;
+    background: rgba(58, 134, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid rgba(58, 134, 255, 0.3);
+    min-width: 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+.task-minus-btn {
+    background: rgba(255, 107, 107, 0.1);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    color: var(--accent-danger);
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: auto;
+    transition: all 0.3s ease;
+    font-weight: 900;
+    z-index: 5;
+}
+
+.task-minus-btn:hover {
+    background: var(--accent-danger);
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    transform: scale(1.1);
+}
+
+.task-label input:checked~.task-count {
+    background: var(--secondary-color);
+    color: #fff;
+    box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.task-controls {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    opacity: 0.3;
+    transition: opacity 0.3s ease;
+}
+
+.task-label:hover .task-controls {
+    opacity: 1;
+}
+
+.task-edit-btn,
+.task-delete-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-muted);
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.task-edit-btn:hover {
+    color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    background: rgba(255, 195, 0, 0.1);
+}
+
+.task-delete-btn:hover {
+    color: var(--accent-danger);
+    border-color: var(--accent-danger);
+    background: rgba(255, 0, 84, 0.1);
+}
+
+/* Level Icons */
+/* Progress Bar Styles */
+.overall-progress-container {
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    letter-spacing: 1.5px;
+    color: var(--secondary-color);
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--secondary-color), var(--accent-success));
+    box-shadow: 0 0 20px var(--secondary-color);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tier Card Upgrade */
+.level-tiers {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.tier {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.tier:hover {
+    transform: translateX(12px) scale(1.02);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Rarity Accents */
+.tier.common {
+    border-left: 5px solid #a0a0a0;
+}
+
+.tier.rare {
+    border-left: 5px solid var(--secondary-color);
+}
+
+.tier.epic {
+    border-left: 5px solid #ff00ff;
+}
+
+/* Locked/Unlocked States */
+.tier.locked {
+    filter: grayscale(1) brightness(0.5);
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tier.unlocked {
+    filter: none;
+    opacity: 1;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(58, 134, 255, 0.3);
+    box-shadow: 0 0 25px rgba(58, 134, 255, 0.05);
+}
+
+.tier.unlocked .tier-icon {
+    box-shadow: 0 0 20px var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.tier-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.rarity {
+    font-size: 0.65rem;
+    font-weight: 900;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.tier.epic .rarity {
+    color: #ff00ff;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.2);
+}
+
+.tier.rare .rarity {
+    color: var(--secondary-color);
+    box-shadow: 0 0 10px rgba(58, 134, 255, 0.2);
+}
+
+.tier-icon {
+    width: 64px;
+    height: 64px;
+    background: #0d0d0d;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    font-family: var(--font-heading);
+    color: #fff;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.tier-info h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+}
+
+.tier-info p {
+    margin: 0;
+    font-size: 0.95rem;
+    opacity: 0.75;
+    line-height: 1.4;
+}
+
+/* Mechanics Grid */
+.mechanics,
+.cheats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.cheat-item,
+.mechanic {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.cheat-item h4 {
+    color: var(--accent-success);
+    margin-bottom: 0.5rem;
+    font-family: var(--font-heading);
+}
+
+/* Quest Banner */
+.quest-banner {
+    background: linear-gradient(90deg, rgba(123, 44, 191, 0.2), rgba(58, 134, 255, 0.2));
+    border: 1px solid var(--primary-color);
+}
+
+.quest-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.quest-badge {
+    background: var(--accent-danger);
+    color: white;
+    padding: 0.2rem 0.5rem;
+    font-size: 0.7rem;
+    font-weight: bold;
+    border-radius: 4px;
+    animation: pulse 2s infinite;
+}
+
+.quest-details {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 0.5rem;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.7;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Footer */
+.main-footer {
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .mechanics,
+    .cheats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* HUD Styles */
+.hud {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    display: flex;
+    gap: 2rem;
+    box-shadow: 0 0 20px rgba(123, 44, 191, 0.5);
+    z-index: 1000;
+}
+
+.hud-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hud-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.hud-value {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: white;
+    text-shadow: 0 0 10px var(--secondary-color);
+}
+
+#hud-xp {
+    color: var(--accent-gold);
+    text-shadow: 0 0 10px var(--accent-gold);
+}
+
+/* Responsive Tweak for HUD */
+@media (max-width: 600px) {
+    .hud {
+        left: 20px;
+        right: 20px;
+        justify-content: space-around;
+        bottom: 10px;
+    }
+}
+
+/* XP Floater Animation */
+.xp-floater {
+    position: fixed;
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 0 5px black;
+    pointer-events: none;
+    z-index: 2000;
+    transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+    /* Ease-out quart for smooth landing */
+}
+
+/* HUD Pulse */
+.pulse-hud {
+    animation: hud-pulse 0.3s ease-in-out;
+    color: var(--accent-success) !important;
+}
+
+@keyframes hud-pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Stopwatch Controls */
+.hud-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.hud-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--secondary-color);
+    color: white;
+    min-width: 30px;
+    /* Changed from width to min-width */
+    padding: 0 5px;
+    /* Added padding */
+    height: 30px;
+    border-radius: 15px;
+    /* Changed from 50% to 15px */
+    cursor: pointer;
+    font-size: 0.75rem;
+    /* Slightly smaller font */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-family: var(--font-heading);
+}
+
+.hud-btn:hover {
+    background: var(--secondary-color);
+    box-shadow: 0 0 10px var(--secondary-color);
+}
+
+.hud-btn.active {
+    background: var(--accent-danger);
+    border-color: var(--accent-danger);
+    box-shadow: 0 0 10px var(--accent-danger);
+}
+
+/* Countdown Finish Alert */
+.timer-finished {
+    animation: flash-red 0.5s infinite alternate;
+}
+
+@keyframes flash-red {
+    from {
+        background: rgba(0, 0, 0, 0.8);
+        border-color: var(--primary-color);
+    }
+
+    to {
+        background: rgba(255, 0, 0, 0.3);
+        border-color: var(--accent-danger);
+        box-shadow: 0 0 20px var(--accent-danger);
+    }
+}
+
+@media (max-width: 480px) {
+    .title-hidden-mobile .hud-label {
+        display: none;
+    }
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.modal-overlay.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    max-width: 450px;
+    width: 90%;
+    text-align: center;
+    padding: 3rem 2rem;
+    transform: scale(0.8);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 3px solid var(--accent-success);
+    box-shadow: 0 0 50px rgba(100, 223, 223, 0.3);
+}
+
+.modal-overlay.show .modal-content {
+    transform: scale(1);
+}
+
+.modal-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    color: var(--accent-success);
+    letter-spacing: 4px;
+    text-shadow: 0 0 20px rgba(100, 223, 223, 0.5);
+}
+
+.reward-icon {
+    font-size: 5rem;
+    margin: 1.5rem 0;
+    filter: drop-shadow(0 0 15px var(--accent-gold));
+    animation: bounce 2s infinite;
+}
+
+.modal-reward {
+    margin-top: 1.5rem;
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+}
+
+.quest-btn {
+    margin-top: 2rem;
+    padding: 1rem 2rem;
+    background: var(--accent-success);
+    border: none;
+    color: #000;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.quest-btn:hover {
+    background: #fff;
+    box-shadow: 0 0 25px var(--accent-success);
+    transform: translateY(-2px);
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* 30s Warning Style */
+.time-warning {
+    position: fixed;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(255, 158, 0, 0.2);
+    border: 2px solid var(--accent-gold);
+    color: var(--accent-gold);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    font-family: var(--font-heading);
+    letter-spacing: 2px;
+    backdrop-filter: blur(10px);
+    z-index: 2500;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 0.5s ease;
+    box-shadow: 0 0 20px rgba(255, 158, 0, 0.3);
+}
+
+.time-warning.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    animation: pulse-orange 1.5s infinite;
+}
+
+@keyframes pulse-orange {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 158, 0, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 30px rgba(255, 158, 0, 0.6);
+    }
+
+    100% {
+        box-shadow: 0 0 10px rgba(255, 158, 0, 0.3);
+    }
+}
+
+/* Quest Creator Styles */
+.quest-creator {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 2rem;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    align-items: center;
+}
+
+.quest-creator input {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    transition: border-color 0.3s ease;
+}
+
+.quest-creator input:focus {
+    border-color: var(--secondary-color);
+    outline: none;
+    box-shadow: 0 0 10px rgba(58, 134, 255, 0.2);
+}
+
+.quest-creator input[type="text"] {
+    flex-grow: 1;
+}
+
+.quest-creator input[type="number"] {
+    width: 100px;
+}
+
+.quest-creator button {
+    padding: 12px 24px;
+    font-weight: 900;
+}
+
+.custom-quest-item {
+    animation: slide-in-right 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(255, 255, 255, 0.02);
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@keyframes slide-in-right {
+    from {
+        transform: translateX(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+#custom-quests-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Custom Scrollbar for Quest List */
+#custom-quests-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+#custom-quests-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#custom-quests-list::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 3px;
+}
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Stopwatch & Timer Variables
+    let startTime;
+    let tInterval;
+    let running = false;
+    let setTime = parseInt(localStorage.getItem('studyRPG_TimerSetTime')) || 0;
+    let totalFocusTime = parseInt(localStorage.getItem('studyRPG_TotalFocusTime')) || 0;
+    let dailyFocusTime = parseInt(localStorage.getItem('studyRPG_DailyFocusTime')) || 0;
+    let lastSavedDate = localStorage.getItem('studyRPG_LastSavedDate') || new Date().toDateString();
+    let focusLog = JSON.parse(localStorage.getItem('studyRPG_FocusLog')) || [];
+    let sessionMsForXP = parseInt(localStorage.getItem('studyRPG_SessionXPProgress')) || 0;
+    let pausedTime = parseInt(localStorage.getItem('studyRPG_PausedTime')) || 0;
+    let lastElapsed = 0;
+
+    const hud = document.querySelector('.hud');
+    const stopwatchDisplay = document.getElementById('stopwatch');
+    const startBtn = document.getElementById('start-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const addMinBtn = document.getElementById('add-min-btn');
+    const subMinBtn = document.getElementById('sub-min-btn');
+
+    // Modal & Warning Elements
+    const questModal = document.getElementById('quest-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const timeWarning = document.getElementById('time-warning');
+
+    let warningTriggered = false;
+    let audioCtx;
+    let alarmInterval;
+
+    // --- Audio Alarm System (Web Audio API) ---
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+    }
+
+    function playBeep(freq, duration, type = 'sine', volume = 0.1) {
+        initAudio();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function triggerFinalAlarm() {
+        // Continuous looping alarm when timer hits 0
+        const playSequence = () => {
+            playBeep(880, 0.4, 'square', 0.1);
+            setTimeout(() => playBeep(880, 0.4, 'square', 0.1), 300);
+            setTimeout(() => playBeep(1100, 0.6, 'square', 0.1), 600);
+        };
+
+        playSequence(); // Start immediately
+        alarmInterval = setInterval(playSequence, 1500); // Repeat nonstop
+    }
+
+    function stopAlarm() {
+        if (alarmInterval) {
+            clearInterval(alarmInterval);
+            alarmInterval = null;
+        }
+    }
+
+    startBtn.addEventListener('click', toggleTimer);
+    resetBtn.addEventListener('click', resetTimer);
+    addMinBtn.addEventListener('click', addMinute);
+    subMinBtn.addEventListener('click', subMinute);
+    modalCloseBtn.addEventListener('click', hideCompletionModal);
+
+    function addMinute() {
+        if (!running) {
+            setTime += 60000;
+            updateDisplay(setTime);
+        }
+    }
+
+    function subMinute() {
+        if (!running && setTime >= 60000) {
+            setTime -= 60000;
+            updateDisplay(setTime);
+        }
+    }
+
+    function toggleTimer() {
+        if (!running) {
+            initAudio();
+            startTime = new Date().getTime() - pausedTime;
+            tInterval = setInterval(runTimer, 100); // Higher frequency for smoother countdown feel
+            running = true;
+            lastElapsed = pausedTime;
+            startBtn.innerHTML = "❚❚";
+            startBtn.classList.add('active');
+            hud.classList.remove('timer-finished');
+            warningTriggered = false;
+        } else {
+            clearInterval(tInterval);
+            pausedTime = new Date().getTime() - startTime;
+            running = false;
+            startBtn.innerHTML = "▶";
+            startBtn.classList.remove('active');
+            saveData();
+        }
+    }
+
+    function resetTimer() {
+        clearInterval(tInterval);
+        running = false;
+        pausedTime = 0;
+        setTime = 0;
+        startBtn.innerHTML = "▶";
+        startBtn.classList.remove('active');
+        stopwatchDisplay.innerHTML = "00:00:00";
+        hud.classList.remove('timer-finished');
+        warningTriggered = false;
+        saveData();
+    }
+
+    function runTimer() {
+        const now = new Date().getTime();
+        const elapsed = now - startTime;
+        let displayTime;
+
+        if (setTime > 0) {
+            // Countdown Mode
+            displayTime = setTime - elapsed;
+
+            // 30s Warning Check
+            if (displayTime <= 30000 && displayTime > 0 && !warningTriggered) {
+                showWarning();
+                warningTriggered = true;
+            }
+
+            if (displayTime <= 0) {
+                displayTime = 0;
+                finishCountdown();
+            }
+        } else {
+            displayTime = elapsed;
+        }
+
+        // Track Total Time & XP
+        const delta = Math.max(0, elapsed - lastElapsed);
+        lastElapsed = elapsed;
+
+        checkDailyReset();
+
+        totalFocusTime += delta;
+        dailyFocusTime += delta;
+        sessionMsForXP += delta;
+
+        if (sessionMsForXP >= 180000) { // 3 minutes = 180,000ms
+            const bonusXP = Math.floor(sessionMsForXP / 180000) * 10;
+            sessionMsForXP %= 180000;
+            spawnXPFloater(bonusXP, stopwatchDisplay);
+            showCompletionModal(
+                "MILESTONE REACHED",
+                "Fantastic consistency! You've maintained focus for another 3 minutes.",
+                `+${bonusXP} Focus XP`
+            );
+            saveData();
+        }
+
+        // Periodic Save every 30s to prevent data loss on crash/refresh
+        if (Math.floor(elapsed / 30000) > Math.floor(lastElapsed / 30000)) {
+            saveData();
+        }
+
+        updateDisplay(displayTime);
+        updateTotalTimeDisplay();
+    }
+
+    function updateTotalTimeDisplay() {
+        const display = document.getElementById('hud-total-time');
+        if (display) {
+            display.textContent = formatMs(dailyFocusTime);
+        }
+    }
+
+    function formatMs(ms) {
+        let totalSeconds = Math.floor(ms / 1000);
+        let hours = Math.floor(totalSeconds / 3600);
+        let minutes = Math.floor((totalSeconds % 3600) / 60);
+        let seconds = totalSeconds % 60;
+
+        hours = (hours < 10) ? "0" + hours : hours;
+        minutes = (minutes < 10) ? "0" + minutes : minutes;
+        seconds = (seconds < 10) ? "0" + seconds : seconds;
+
+        return hours + ':' + minutes + ':' + seconds;
+    }
+
+    function checkDailyReset() {
+        const today = new Date().toDateString();
+        if (lastSavedDate !== today) {
+            // Save yesterday's data to log
+            if (dailyFocusTime > 0) {
+                focusLog.unshift({
+                    date: lastSavedDate,
+                    time: formatMs(dailyFocusTime)
+                });
+                // Keep only last 7 days
+                if (focusLog.length > 7) focusLog.pop();
+            }
+
+            // Reset daily counters
+            dailyFocusTime = 0;
+            lastSavedDate = today;
+            updateFocusLogUI();
+            saveData();
+        }
+    }
+
+    function updateFocusLogUI() {
+        const logList = document.getElementById('daily-log-list');
+        if (!logList) return;
+
+        if (focusLog.length === 0) {
+            logList.innerHTML = '<li class="empty-log">No history recorded yet.</li>';
+            return;
+        }
+
+        logList.innerHTML = focusLog.map(entry => `
+            <li>
+                <span class="action">${entry.date}</span>
+                <span class="xp">${entry.time} Focus</span>
+            </li>
+        `).join('');
+    }
+
+    function updateDisplay(ms) {
+        let hours = Math.floor((ms % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((ms % (1000 * 60)) / 1000);
+
+        hours = (hours < 10) ? "0" + hours : hours;
+        minutes = (minutes < 10) ? "0" + minutes : minutes;
+        seconds = (seconds < 10) ? "0" + seconds : seconds;
+
+        stopwatchDisplay.innerHTML = hours + ':' + minutes + ':' + seconds;
+    }
+
+    function finishCountdown() {
+        clearInterval(tInterval);
+        running = false;
+        startBtn.innerHTML = "▶";
+        startBtn.classList.remove('active');
+        hud.classList.add('timer-finished');
+
+        triggerFinalAlarm();
+        showCompletionModal(
+            "TIME'S UP!",
+            "Your focused study session has come to an end. Great job staying on track!",
+            "Session Complete"
+        );
+        saveData();
+    }
+
+    function showWarning() {
+        timeWarning.classList.add('show');
+        setTimeout(() => {
+            timeWarning.classList.remove('show');
+        }, 4000);
+    }
+
+    function showCompletionModal(title, message, reward) {
+        if (title) questModal.querySelector('.modal-title').textContent = title;
+        if (message) questModal.querySelector('.modal-body p').textContent = message;
+        if (reward) questModal.querySelector('.modal-reward').textContent = reward;
+
+        questModal.style.display = 'flex';
+        // Force reflow for animation
+        questModal.offsetHeight;
+        questModal.classList.add('show');
+    }
+
+    function hideCompletionModal() {
+        stopAlarm();
+        questModal.classList.remove('show');
+        setTimeout(() => {
+            questModal.style.display = 'none';
+        }, 400); // Match CSS transition
+        hud.classList.remove('timer-finished');
+        resetTimer();
+    }
+
+    // --- XP & Progression Logic ---
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-xp]');
+    const xpDisplay = document.getElementById('hud-xp');
+    const levelDisplay = document.getElementById('hud-level');
+
+    // State Variables
+    let totalXP = parseInt(localStorage.getItem('studyRPG_XP')) || 0;
+    let taskCounts = JSON.parse(localStorage.getItem('studyRPG_TaskCounts')) || {};
+    let hiddenStaticTasks = JSON.parse(localStorage.getItem('studyRPG_HiddenStaticTasks')) || [];
+    let editedStaticTasks = JSON.parse(localStorage.getItem('studyRPG_EditedStaticTasks')) || {};
+    let customQuests = JSON.parse(localStorage.getItem('studyRPG_CustomQuests')) || [];
+
+    // --- Custom Quest Variables ---
+    const addQuestBtn = document.getElementById('add-quest-btn');
+    const newQuestNameInput = document.getElementById('new-quest-name');
+    const newQuestXPInput = document.getElementById('new-quest-xp');
+    const customQuestsList = document.getElementById('custom-quests-list');
+
+    // Initialize displays immediately
+    xpDisplay.textContent = totalXP;
+    updateProgressionHUD(false); // Initial update without animation
+    checkDailyReset();
+    updateTotalTimeDisplay();
+    updateFocusLogUI();
+    updateDisplay(setTime > 0 ? setTime : pausedTime);
+
+    // Handle Static Checkboxes
+    checkboxes.forEach((checkbox, index) => {
+        // Apply Hidden State
+        if (hiddenStaticTasks.includes(index)) {
+            const li = checkbox.closest('li');
+            if (li) li.style.display = 'none';
+        }
+
+        // Apply Edited State
+        if (editedStaticTasks[index]) {
+            const edit = editedStaticTasks[index];
+            const parent = checkbox.closest('.task-label');
+            const actionSpan = parent.querySelector('.action');
+            const xpSpan = parent.closest('li').querySelector('.xp');
+
+            if (actionSpan) actionSpan.textContent = edit.name;
+            if (xpSpan) xpSpan.textContent = `+${edit.xp} XP`;
+            checkbox.setAttribute('data-xp', edit.xp);
+        }
+
+        // Add Edit/Delete buttons to static tasks
+        const label = checkbox.closest('.task-label');
+        if (label && !label.querySelector('.task-delete-btn')) {
+            const controls = document.createElement('div');
+            controls.className = 'task-controls';
+            controls.innerHTML = `
+                <button class="task-edit-btn" data-static-index="${index}" title="Edit Task">✎</button>
+                <button class="task-delete-btn" data-static-index="${index}" title="Delete Task">×</button>
+            `;
+            label.appendChild(controls);
+        }
+
+        // Initialize Count UI
+        const count = taskCounts[index] || 0;
+        const countDisplay = document.getElementById(`count-${index}`);
+        if (countDisplay) countDisplay.textContent = count;
+
+        checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+                const xpValue = parseInt(checkbox.getAttribute('data-xp'));
+                // Increment Count
+                taskCounts[index] = (taskCounts[index] || 0) + 1;
+                if (countDisplay) countDisplay.textContent = taskCounts[index];
+
+                spawnXPFloater(xpValue, checkbox);
+
+                // Repeatable Mode: Uncheck after XP flies in
+                setTimeout(() => {
+                    checkbox.checked = false;
+                }, 1500);
+
+                saveData();
+            }
+        });
+    });
+
+    // Handle Clicks (Event Delegation)
+    document.addEventListener('click', (e) => {
+        // Minus Button
+        if (e.target.classList.contains('task-minus-btn')) {
+            const index = e.target.getAttribute('data-index');
+            const parent = e.target.closest('.task-label') || e.target.closest('.custom-quest-item');
+            const checkbox = parent.querySelector('.task-checkbox');
+            const xpValue = parseInt(checkbox.getAttribute('data-xp'));
+
+            if (taskCounts[index] > 0) {
+                // Decrement Count
+                taskCounts[index]--;
+                const countDisplay = document.getElementById(`count-${index}`);
+                if (countDisplay) countDisplay.textContent = taskCounts[index];
+
+                // Deduct XP
+                const oldXP = totalXP;
+                totalXP = Math.max(0, totalXP - xpValue);
+                animateValue(xpDisplay, oldXP, totalXP, 500);
+                updateProgressionHUD(true);
+
+                saveData();
+            }
+        }
+
+        // Delete Button
+        if (e.target.classList.contains('task-delete-btn')) {
+            const staticIndex = e.target.getAttribute('data-static-index');
+            const customIndex = e.target.getAttribute('data-custom-index');
+
+            if (confirm("Are you sure you want to delete this quest?")) {
+                if (staticIndex !== null) {
+                    hiddenStaticTasks.push(parseInt(staticIndex));
+                    const container = e.target.closest('li') || e.target.closest('.cheat-item') || e.target.closest('.quest-banner') || e.target.closest('.quest-content');
+                    if (container) container.style.display = 'none';
+                } else if (customIndex !== null) {
+                    customQuests.splice(parseInt(customIndex), 1);
+                    initCustomQuests(); // Re-render to update indices
+                }
+                saveData();
+            }
+        }
+
+        // Edit Button
+        if (e.target.classList.contains('task-edit-btn')) {
+            const staticIndex = e.target.getAttribute('data-static-index');
+            const customIndex = e.target.getAttribute('data-custom-index');
+
+            let currentName, currentXP;
+
+            if (staticIndex !== null) {
+                const index = parseInt(staticIndex);
+                const label = e.target.closest('.task-label');
+                currentName = editedStaticTasks[index]?.name || label.querySelector('.action')?.textContent || label.querySelector('h3')?.textContent || label.querySelector('h4')?.textContent;
+                currentXP = editedStaticTasks[index]?.xp || label.querySelector('input').getAttribute('data-xp');
+            } else if (customIndex !== null) {
+                const index = parseInt(customIndex);
+                currentName = customQuests[index].name;
+                currentXP = customQuests[index].xp;
+            }
+
+            const newName = prompt("Enter new quest name:", currentName);
+            const newXP = prompt("Enter new XP amount:", currentXP);
+
+            if (newName && newXP) {
+                if (staticIndex !== null) {
+                    const index = parseInt(staticIndex);
+                    editedStaticTasks[index] = { name: newName, xp: parseInt(newXP) };
+
+                    // Update UI immediately
+                    const container = e.target.closest('li') || e.target.closest('.cheat-item') || e.target.closest('.quest-content');
+                    const nameEl = container.querySelector('.action') || container.querySelector('h3') || container.querySelector('h4');
+                    const xpEl = container.querySelector('.xp') || container.querySelector('p strong');
+
+                    if (nameEl) nameEl.textContent = newName;
+                    if (xpEl) {
+                        if (xpEl.tagName === 'STRONG' && xpEl.textContent.includes('REWARD')) {
+                            xpEl.parentElement.innerHTML = `<strong>REWARD:</strong> +${newXP} XP & 5 mins of free time.`;
+                        } else {
+                            xpEl.textContent = `+${newXP} XP`;
+                        }
+                    }
+                    container.querySelector('input').setAttribute('data-xp', newXP);
+                } else if (customIndex !== null) {
+                    const index = parseInt(customIndex);
+                    customQuests[index] = { name: newName, xp: parseInt(newXP) };
+                    initCustomQuests();
+                }
+                saveData();
+            }
+        }
+    });
+
+    function saveData() {
+        localStorage.setItem('studyRPG_XP', totalXP);
+        localStorage.setItem('studyRPG_TaskCounts', JSON.stringify(taskCounts));
+        localStorage.setItem('studyRPG_CustomQuests', JSON.stringify(customQuests));
+        localStorage.setItem('studyRPG_HiddenStaticTasks', JSON.stringify(hiddenStaticTasks));
+        localStorage.setItem('studyRPG_EditedStaticTasks', JSON.stringify(editedStaticTasks));
+        localStorage.setItem('studyRPG_TotalFocusTime', totalFocusTime);
+        localStorage.setItem('studyRPG_DailyFocusTime', dailyFocusTime);
+        localStorage.setItem('studyRPG_LastSavedDate', lastSavedDate);
+        localStorage.setItem('studyRPG_FocusLog', JSON.stringify(focusLog));
+        localStorage.setItem('studyRPG_SessionXPProgress', sessionMsForXP);
+        localStorage.setItem('studyRPG_TimerSetTime', setTime);
+        localStorage.setItem('studyRPG_PausedTime', pausedTime);
+    }
+
+    function spawnXPFloater(amount, startElement) {
+        const floater = document.createElement('div');
+        floater.classList.add('xp-floater');
+        floater.textContent = `+${amount} XP`;
+        document.body.appendChild(floater);
+
+        const startRect = startElement.getBoundingClientRect();
+        const endRect = xpDisplay.getBoundingClientRect();
+
+        floater.style.left = `${startRect.left + 20}px`;
+        floater.style.top = `${startRect.top}px`;
+        floater.offsetHeight; // force reflow
+
+        setTimeout(() => {
+            floater.style.left = `${endRect.left}px`;
+            floater.style.top = `${endRect.top}px`;
+            floater.style.opacity = '0';
+            floater.style.transform = 'scale(0.5)';
+        }, 50);
+
+        setTimeout(() => {
+            const oldXP = totalXP;
+            totalXP += amount;
+            animateValue(xpDisplay, oldXP, totalXP, 500);
+            updateProgressionHUD(true);
+            floater.remove();
+            xpDisplay.classList.add('pulse-hud');
+            setTimeout(() => xpDisplay.classList.remove('pulse-hud'), 300);
+            saveData();
+        }, 800);
+    }
+
+    function animateValue(obj, start, end, duration) {
+        let startTimestamp = null;
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            obj.innerHTML = Math.floor(progress * (end - start) + start);
+            if (progress < 1) {
+                window.requestAnimationFrame(step);
+            } else {
+                obj.innerHTML = end;
+            }
+        };
+        window.requestAnimationFrame(step);
+    }
+
+    function updateProgressionHUD(animate) {
+        let level = 1;
+        if (totalXP >= 10000) level = 10;
+        else if (totalXP >= 2500) level = 5;
+        else if (totalXP >= 500) level = 2;
+        levelDisplay.textContent = level;
+
+        const tiers = document.querySelectorAll('.tier');
+        const progressFill = document.getElementById('overall-progress-fill');
+        const progressPercent = document.getElementById('progress-percent');
+
+        if (tiers.length > 0) {
+            tiers.forEach(tier => {
+                const threshold = parseInt(tier.getAttribute('data-threshold'));
+                if (totalXP >= threshold) {
+                    tier.classList.remove('locked');
+                    tier.classList.add('unlocked');
+                } else {
+                    tier.classList.add('locked');
+                    tier.classList.remove('unlocked');
+                }
+            });
+        }
+
+        if (progressFill && progressPercent) {
+            const percentage = Math.min((totalXP / 10000) * 100, 100);
+            progressFill.style.width = percentage + '%';
+            progressPercent.textContent = Math.floor(percentage) + '%';
+        }
+
+        if (!animate) xpDisplay.textContent = totalXP;
+        localStorage.setItem('studyRPG_XP', totalXP);
+    }
+
+    // --- Custom Quest Logic ---
+    function initCustomQuests() {
+        if (!customQuestsList) return;
+        customQuestsList.innerHTML = '';
+        customQuests.forEach((quest, localIndex) => {
+            renderQuest(quest, localIndex + checkboxes.length);
+        });
+    }
+
+    function renderQuest(quest, flatIndex) {
+        const li = document.createElement('li');
+        li.className = 'custom-quest-item';
+        if (taskCounts[flatIndex] === undefined) taskCounts[flatIndex] = 0;
+
+        li.innerHTML = `
+            <label class="task-label">
+                <input type="checkbox" class="task-checkbox" data-xp="${quest.xp}">
+                <span class="checkmark"></span>
+                <span class="task-count" id="count-${flatIndex}">${taskCounts[flatIndex]}</span>
+                <span class="action">${quest.name}</span>
+                <button class="task-minus-btn" data-index="${flatIndex}" title="Decrease Count">−</button>
+                <div class="task-controls">
+                    <button class="task-edit-btn" data-custom-index="${flatIndex - checkboxes.length}" title="Edit Task">✎</button>
+                    <button class="task-delete-btn" data-custom-index="${flatIndex - checkboxes.length}" title="Delete Task">×</button>
+                </div>
+            </label>
+            <span class="xp">+${quest.xp} XP</span>
+        `;
+        customQuestsList.appendChild(li);
+
+        const checkbox = li.querySelector('input');
+        const countDisplay = li.querySelector('.task-count');
+
+        checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+                taskCounts[flatIndex] = (taskCounts[flatIndex] || 0) + 1;
+                countDisplay.textContent = taskCounts[flatIndex];
+
+                spawnXPFloater(quest.xp, checkbox);
+                setTimeout(() => {
+                    checkbox.checked = false;
+                }, 1000);
+                saveData();
+            }
+        });
+    }
+
+    if (addQuestBtn) {
+        addQuestBtn.addEventListener('click', () => {
+            const name = newQuestNameInput.value.trim();
+            const xp = parseInt(newQuestXPInput.value);
+            if (name && xp) {
+                const newQuest = { name, xp };
+                customQuests.push(newQuest);
+                renderQuest(newQuest, customQuests.length - 1 + checkboxes.length);
+                saveData();
+                newQuestNameInput.value = '';
+                newQuestXPInput.value = '';
+            }
+        });
+    }
+
+    initCustomQuests();
+});
+
+</script>
